@@ -1,7 +1,7 @@
 import User from '../models/userModel.js';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = 'your_jwt_secret_here';
+const getJwtSecret = () => process.env.JWT_SECRET;
 
 export default async function authMiddleware(req, res, next) {
     // grab the token
@@ -16,7 +16,7 @@ export default async function authMiddleware(req, res, next) {
 
     // to verify the token
     try {
-        const payload = jwt.verify(token, JWT_SECRET);
+        const payload = jwt.verify(token, getJwtSecret());
         const user = await User.findById(payload.id).select("-password");
         if (!user) {
             return res.status(401).json({

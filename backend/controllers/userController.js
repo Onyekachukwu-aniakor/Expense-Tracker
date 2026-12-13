@@ -3,11 +3,11 @@ import validator from 'validator';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = 'your_jwt_secret_here';
+const getJwtSecret = () => process.env.JWT_SECRET;
 const TOKEN_EXPIRES = '24h';
 
 const createToken = (userId) =>
-    jwt.sign({ id: userId }, JWT_SECRET, { expiresIn: TOKEN_EXPIRES });
+    jwt.sign({ id: userId }, getJwtSecret(), { expiresIn: TOKEN_EXPIRES })
 
 // REGISTER A USER
 export async function registerUser(req, res) {
@@ -46,7 +46,7 @@ export async function registerUser(req, res) {
             success: true,
             token,
             user: { id: user._id, name: user.name, email: user.email }
-        });
+        })
     }
 
     catch (err) {
@@ -149,6 +149,7 @@ export async function updateProfile(req, res) {
         const user = await User.findByIdAndUpdate(
             req.user.id,
             { name, email },
+            /* "new : true" : By default, findOneAndUpdate() returns the document as it was before update was applied. If you set new: true, findOneAndUpdate() will instead give you the object after update was applied. Use returnDocument: 'after' instead of new: true, or returnDocument: 'before' instead of new: false */
             { new: true, runValidators: true, select: "name email" }
         );
         res.json({

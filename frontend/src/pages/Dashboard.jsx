@@ -44,7 +44,7 @@ import {
 } from "recharts";
 import AddTransactionModal from "../components/Add";
 
-const API_BASE = "https://expense-tracker-server-theta-lyart.vercel.app/api";
+const API_BASE = `${import.meta.env.VITE_API_URL || "http://localhost:4000"}/api`;
 
 const getAuthHeader = () => {
   const token =
@@ -80,6 +80,8 @@ const Dashboard = () => {
     setTimeFrame = () => {},
     refreshTransactions,
   } = useOutletContext();
+  /* 'useOutletContext': Returns the parent route Outlet ``.
+Often parent routes manage state or other values you want shared with child routes. You can create your own context provider if you like, but this is such a common situation that it's built-into Outlet  */
 
   const [showModal, setShowModal] = useState(false);
   const [gaugeData, setGaugeData] = useState([]);
@@ -96,6 +98,7 @@ const Dashboard = () => {
     category: "Food",
   });
 
+  /* useMemo will only recompute the memoized value when one of the deps has changed */
   const timeFrameRange = useMemo(
     () => getTimeFrameRange(timeFrame),
     [timeFrame],
@@ -152,6 +155,7 @@ const Dashboard = () => {
     const maxValues = {
       income: Math.max(currentTimeFrameData.income, 5000),
       expenses: Math.max(currentTimeFrameData.expenses, 3000),
+      /*'abs': Returns the absolute value of a number (the value without regard to whether it is positive or negative). For example, the absolute value of -5 is the same as the absolute value of 5. */
       savings: Math.max(Math.abs(currentTimeFrameData.savings), 2000),
     };
 

@@ -5,10 +5,12 @@ import { ChevronDown, LogOut, User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const BASE_URL = "https://expense-tracker-server-theta-lyart.vercel.app/api";
+const BASE_URL = `${import.meta.env.VITE_API_URL || "http://localhost:4000"}/api`;
 
 const Navbar = ({ user: propUser, onLogout }) => {
   const navigate = useNavigate();
+  /* useRef returns a mutable ref object whose .current property is initialized to the passed argument (initialValue). The returned object will persist for the full lifetime of the component.
+Note that useRef() is useful for more than the ref attribute. It’s handy for keeping any mutable value around similar to how you’d use instance fields in classes */
   const menuRef = useRef();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -82,7 +84,7 @@ const Navbar = ({ user: propUser, onLogout }) => {
                 <div className={navbarStyles.userAvatar}>
                   {user?.name?.[0]?.toUpperCase() || "U"}
                 </div>
-                <div className={navbarStyles.statusIndicator}></div>
+                <div className={navbarStyles.statusIndicator}/>
               </div>
               <div className={navbarStyles.userTextContainer}>
                 <p className={navbarStyles.userName}>{user?.name || "User"}</p>

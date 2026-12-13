@@ -86,8 +86,11 @@ export const downloadExpenseExcel = async (req, res) => {
         const worksheet = XLSX.utils.json_to_sheet(plainData);
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, "expenseModel");
-        XLSX.writeFile(workbook, "expense_details_xlsx");
-        res.download("expense_details_xlsx")
+        // build the file in memory and send it (no disk writes, works on Vercel)
+        const buffer = XLSX.write(workbook, { type: "buffer", bookType: "xlsx" });
+        res.setHeader("Content-Disposition", 'attachment; filename="expense_details.xlsx"');
+        res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        res.send(buffer);
     } catch (error) {
         console.log(error);
         res.status(500).json({success : false, message: "Server error"})

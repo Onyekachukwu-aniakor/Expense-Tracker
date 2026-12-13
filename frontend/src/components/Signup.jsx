@@ -1,10 +1,10 @@
-import  { useState } from "react";
+import React, { useState } from "react";
 import { signupStyles } from "../assets/dummyStyles";
 import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import { ArrowLeft, Eye, EyeOff, Lock, Mail, User } from "lucide-react";
 
-const Signup = ({ API_URL = "https://expense-tracker-server-theta-lyart.vercel.app", onSignup }) => {
+const Signup = ({ API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000", onSignup }) => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

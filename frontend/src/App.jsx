@@ -15,7 +15,7 @@ import Income from "./pages/Income";
 import Expense from "./pages/Expense";
 import Profile from "./pages/Profile";
 
-const API_URL = "https://expense-tracker-server-theta-lyart.vercel.app";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
 // to get transaction from localstorage
 const getTransactionsFromStorage = () => {
@@ -39,7 +39,7 @@ const ProtectedRoute = ({ user, children }) => {
 const ScrollToTop = () => {
   const location = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   }, [location.pathname]);
 
   return null;
@@ -193,7 +193,7 @@ const App = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="flex flex-col items-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"/>
           <p className="mt-4 text-gray-600">Loading...</p>
         </div>
       </div>

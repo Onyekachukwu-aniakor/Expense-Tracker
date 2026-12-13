@@ -91,10 +91,14 @@ export const downloadIncomeExcel= async (req, res) => {
         //'writeFile()': Attempts to write or download workbook data to file
         //'res.download()': Transfer the file at the given path as an attachment.
         const worksheet = XLSX.utils.json_to_sheet(plainData);
+        /* XLSX: SheetJS Spreadsheet data parser and writer */
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, "incomeModel");
-        XLSX.writeFile(workbook, "income_details_xlsx");
-        res.download("income_details_xlsx")
+        // build the file in memory and send it (no disk writes, works on Vercel)
+        const buffer = XLSX.write(workbook, { type: "buffer", bookType: "xlsx" });
+        res.setHeader("Content-Disposition", 'attachment; filename="income_details.xlsx"');
+        res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        res.send(buffer);
     } catch (error) {
         console.log(error);
         res.status(500).json({success : false, message: "Server error"})

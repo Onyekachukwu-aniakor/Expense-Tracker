@@ -4,7 +4,7 @@ export const getTimeFrameRange = (timeFrame) => {
   start.setHours(0, 0, 0, 0);
 
   if (timeFrame === "daily") {
-    return { start, end: new Date(now), label: "Today" };
+    return { start, end: new Date(now), label: "Today" }
   }
 
   if (timeFrame === "weekly") {
